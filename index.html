@@ -1,5 +1,255 @@
 <!DOCTYPE html>
-<html>
-  <head><meta charset="utf-8"><title>rsto94</title></head>
-  <body><h1>Hi 👋</h1></body>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>rsto94 :: backend dev, reactive, AI-assisted</title>
+  <meta name="description" content="Java & Spring backend developer. Reactive by nature, AI-assisted by choice, hallucination-resistant by experience.">
+  <style>
+    :root {
+      --bg: #0d1117;
+      --panel: #161b22;
+      --border: #30363d;
+      --text: #c9d1d9;
+      --muted: #8b949e;
+      --green: #6db33f;   /* spring green */
+      --blue: #58a6ff;
+      --yellow: #e3b341;
+      --red: #f85149;
+      --purple: #bc8cff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 15px/1.55 "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    main { max-width: 860px; margin: 0 auto; padding: 32px 20px 64px; }
+    pre { margin: 0; white-space: pre; overflow-x: auto; }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    h2 { color: var(--green); font-size: 15px; margin: 40px 0 12px; font-weight: normal; }
+    h2::before { content: "## "; color: var(--muted); }
+
+    .window {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .titlebar {
+      display: flex; align-items: center; gap: 8px;
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border);
+      color: var(--muted); font-size: 13px;
+    }
+    .dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+    .titlebar .title { margin-left: 8px; }
+    .body { padding: 16px; }
+
+    .g { color: var(--green); }
+    .b { color: var(--blue); }
+    .y { color: var(--yellow); }
+    .r { color: var(--red); }
+    .p { color: var(--purple); }
+    .m { color: var(--muted); }
+
+    .log-line { opacity: 0; animation: show 0.01s forwards; }
+    @keyframes show { to { opacity: 1; } }
+
+    .cursor::after {
+      content: "█";
+      animation: blink 1s steps(1) infinite;
+      color: var(--green);
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 14px; }
+    .card h3 { margin: 0 0 6px; font-size: 14px; color: var(--yellow); font-weight: normal; }
+    .card p { margin: 0; color: var(--muted); font-size: 13px; }
+
+    ul.plain { list-style: none; padding: 0; margin: 0; }
+    ul.plain li::before { content: "› "; color: var(--green); }
+
+    footer { margin-top: 48px; color: var(--muted); font-size: 12px; text-align: center; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .log-line { animation: none; opacity: 1; }
+      .cursor::after { animation: none; }
+    }
+  </style>
+</head>
+<body>
+<main>
+
+  <!-- ============ BOOT LOG ============ -->
+  <div class="window">
+    <div class="titlebar">
+      <span class="dot" style="background:#ff5f56"></span>
+      <span class="dot" style="background:#ffbd2e"></span>
+      <span class="dot" style="background:#27c93f"></span>
+      <span class="title">rsto94@localhost: ~/career</span>
+    </div>
+    <div class="body">
+<pre id="boot"><span class="m">$</span> java -jar rsto94.jar --spring.profiles.active=caffeinated
+
+<span class="g">             _            ___   _  _
+  _ __  ___ | |_   ___   / _ \ | || |
+ | '__|/ __|| __| / _ \ | (_) || || |_
+ | |   \__ \| |_ | (_) | \__, ||__   _|
+ |_|   |___/ \__| \___/    /_/    |_|</span>
+ <span class="m">=======================================</span>
+ <span class="g">:: rsto94 ::</span>            <span class="m">(v94.0.0-SNAPSHOT)</span>
+</pre>
+<pre id="log"></pre>
+<pre><span class="m">$</span> <span class="cursor"></span></pre>
+    </div>
+  </div>
+
+  <!-- ============ WHOAMI ============ -->
+  <h2>whoami</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>@Backend</h3>
+      <p>Java &amp; Spring developer. I build APIs that respond in milliseconds and error messages that respond in ProblemDetail.</p>
+    </div>
+    <div class="card">
+      <h3>Flux&lt;Thought&gt;</h3>
+      <p>Reactive with Project Reactor. Non-blocking code, non-blocking mindset. Coffee intake is the only thing with backpressure.</p>
+    </div>
+    <div class="card">
+      <h3>@AiAssisted</h3>
+      <p>I pair-program with AI. It writes code fast; I check whether the annotations it suggests actually exist.</p>
+    </div>
+  </div>
+
+  <!-- ============ ASCII SCENE ============ -->
+  <h2>daily standup</h2>
+  <div class="window">
+    <div class="body">
+<pre>
+<span class="y">     ( (</span>
+<span class="y">      ) )</span>
+<span class="y">   .______.  </span>      <span class="m">"Can you add caching?"</span>
+<span class="y">   |      |] </span>                               <span class="b">.-----------.</span>    <span class="m">"Sure! Just add</span>
+<span class="y">   \      /  </span><span class="g">        ___  </span>                  <span class="b">|  [o] [o]  |</span>    <span class="m">@EnableMagicCache</span>
+<span class="y">    `----'   </span><span class="g">       (o_o) </span>                  <span class="b">|    ___    |</span>    <span class="m">and it works in</span>
+             <span class="g">       /|J|\ </span><span class="m">  .----------.   </span> <span class="b">'-----------'</span>    <span class="m">all cases."</span>
+<span class="m">   fuel: java</span><span class="g">        / \  </span><span class="m">  | mvn test |   </span> <span class="b">   /| AI |\</span>
+                          <span class="m">  '----------'   </span> <span class="b">    d    b</span>
+
+<span class="r">   [ WARN ] @EnableMagicCache: cannot find symbol</span>
+<span class="g">   [ INFO ] hallucination caught. dev 1 : 0 AI</span>
+</pre>
+    </div>
+  </div>
+
+  <!-- ============ HOW I WORK ============ -->
+  <h2>how i work</h2>
+  <div class="window">
+    <div class="titlebar"><span class="title">MyWorkflow.java</span></div>
+    <div class="body">
+<pre><span class="p">public</span> Flux&lt;Feature&gt; <span class="b">deliver</span>(Flux&lt;Idea&gt; ideas) {
+    <span class="p">return</span> ideas
+        .<span class="b">flatMap</span>(ai::<span class="b">generateCode</span>)
+        .<span class="b">filter</span>(code -&gt; !code.<span class="b">isHallucination</span>())     <span class="m">// mostly</span>
+        .<span class="b">switchIfEmpty</span>(Mono.<span class="b">fromCallable</span>(me::<span class="b">writeItMyself</span>))
+        .<span class="b">flatMap</span>(tests::<span class="b">mustBeGreen</span>)
+        .<span class="b">delayElements</span>(Duration.<span class="b">ofMinutes</span>(<span class="y">15</span>))       <span class="m">// coffee break</span>
+        .<span class="b">retryWhen</span>(Retry.<span class="b">backoff</span>(<span class="y">3</span>, Duration.<span class="b">ofSeconds</span>(<span class="y">1</span>)))
+        .<span class="b">onErrorResume</span>(e -&gt; stackOverflow.<span class="b">search</span>(e))
+        .<span class="b">doOnNext</span>(prod::<span class="b">deploy</span>);                     <span class="m">// never on friday</span>
+}</pre>
+    </div>
+  </div>
+
+  <!-- ============ STACK ============ -->
+  <h2>stack</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>daily</h3>
+      <ul class="plain m">
+        <li>Java</li>
+        <li>Spring Boot / WebFlux</li>
+        <li>Project Reactor</li>
+        <li>Maven</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>also</h3>
+      <ul class="plain m">
+        <li>REST &amp; SQL</li>
+        <li>Docker</li>
+        <li>JUnit, MockMvc, StepVerifier</li>
+        <li>git (mostly forward)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>with AI</h3>
+      <ul class="plain m">
+        <li>pair programming</li>
+        <li>code review</li>
+        <li>test generation</li>
+        <li>fact-checking the AI</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ============ PROJECTS ============ -->
+  <h2>projects</h2>
+  <div class="card">
+    <h3><a href="https://github.com/rsto94/zero-downtime-hallucinations">zero-downtime-hallucinations</a></h3>
+    <p>Taming the hAIlucinating beast. A Spring Boot playground for learning to build software with AI, including a REST API that logs the AI's own hallucinations. Fittingly.</p>
+  </div>
+
+  <!-- ============ CONTACT ============ -->
+  <h2>contact</h2>
+  <pre><span class="m">$</span> curl -s <a href="https://github.com/rsto94">https://github.com/rsto94</a>
+<span class="g">HTTP/1.1 200 OK</span>
+<span class="m">Content-Type: application/developer+json</span>
+
+{ <span class="b">"status"</span>: <span class="y">"open to interesting problems"</span>, <span class="b">"blocking"</span>: <span class="p">false</span> }</pre>
+
+  <footer>
+    built with HTML, coffee and a suspiciously confident AI · no JavaScript frameworks were harmed
+  </footer>
+</main>
+
+<script>
+  // Fake Spring Boot startup log, printed line by line.
+  const lines = [
+    ["m", "INFO ", "Starting Developer using Java 25 with PID 1337 (/dev/coffee)"],
+    ["m", "INFO ", "No active profile set, falling back to 1 default profile: \"works-on-my-machine\""],
+    ["m", "INFO ", "Bootstrapping Spring Data repositories... found 0 bugs (lazy-loaded, will find them in prod)"],
+    ["m", "INFO ", "Tomcat started on port 8080. Just kidding, it's Netty. We're reactive here."],
+    ["m", "INFO ", "Subscribing to Flux<Coffee>... backpressure strategy: NONE"],
+    ["m", "INFO ", "Initializing AI pair programmer... OK"],
+    ["y", "WARN ", "AI suggested @EnableEverything. Annotation does not exist. Hallucination logged."],
+    ["y", "WARN ", "AI cited a Spring docs page that 404s. Hallucination logged."],
+    ["r", "ERROR", "Mono.block() called inside a reactive pipeline. Developer has been notified (sternly)."],
+    ["m", "INFO ", "All tests green. Suspicious. Running them again..."],
+    ["m", "INFO ", "All tests green again. Ship it."],
+    ["g", "INFO ", "Started Developer in 0.94 seconds (JVM running for several years)"],
+  ];
+
+  const log = document.getElementById("log");
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  lines.forEach(([cls, level, msg], i) => {
+    const span = document.createElement("span");
+    span.className = "log-line";
+    span.style.animationDelay = reduced ? "0s" : `${0.6 + i * 0.35}s`;
+    const lvl = document.createElement("span");
+    lvl.className = cls === "m" ? "g" : cls;
+    lvl.textContent = level;
+    const text = document.createElement("span");
+    text.className = cls === "m" ? "" : cls;
+    text.textContent = ` --- [main] ${msg}\n`;
+    span.append(lvl, text);
+    log.appendChild(span);
+  });
+</script>
+</body>
 </html>
