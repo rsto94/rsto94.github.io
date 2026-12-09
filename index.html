@@ -95,11 +95,11 @@
     <div class="body">
 <pre id="boot"><span class="m">$</span> java -jar rsto94.jar --spring.profiles.active=caffeinated
 
-<span class="g">             _            ___   _  _
-  _ __  ___ | |_   ___   / _ \ | || |
- | '__|/ __|| __| / _ \ | (_) || || |_
- | |   \__ \| |_ | (_) | \__, ||__   _|
- |_|   |___/ \__| \___/    /_/    |_|</span>
+<span class="g">             _            ___   _  _       </span><span class="y">  ( (</span>
+<span class="g">  _ __  ___ | |_   ___   / _ \ | || |      </span><span class="y">   ) )</span>
+<span class="g"> | '__|/ __|| __| / _ \ | (_) || || |_     </span><span class="y"> ._____.</span>
+<span class="g"> | |   \__ \| |_ | (_) | \__, ||__   _|    </span><span class="y"> |     |]</span>
+<span class="g"> |_|   |___/ \__| \___/    /_/    |_|      </span><span class="y"> \_____/</span>
  <span class="m">=======================================</span>
  <span class="g">:: rsto94 ::</span>            <span class="m">(v94.0.0-SNAPSHOT)</span>
 </pre>
@@ -113,15 +113,15 @@
   <div class="grid">
     <div class="card">
       <h3>@Backend</h3>
-      <p>Java &amp; Spring developer. I build APIs that respond in milliseconds and error messages that respond in ProblemDetail.</p>
+      <p>Java &amp; Spring developer. I build APIs that respond in milliseconds and fail politely.</p>
     </div>
     <div class="card">
       <h3>Flux&lt;Thought&gt;</h3>
-      <p>Reactive with Project Reactor. Non-blocking code, non-blocking mindset. Coffee intake is the only thing with backpressure.</p>
+      <p>Reactive with Project Reactor. Non-blocking code, non-blocking mindset. Coffee intake is the only stream I never apply backpressure to.</p>
     </div>
     <div class="card">
       <h3>@AiAssisted</h3>
-      <p>I pair-program with AI. It writes code fast; I check whether the annotations it suggests actually exist.</p>
+      <p>I pair-program with AI. We split the work fairly: it writes, I take the blame.</p>
     </div>
   </div>
 
@@ -136,7 +136,7 @@
 <span class="y">   |      |] </span>                               <span class="b">.-----------.</span>    <span class="m">"Sure! Just add</span>
 <span class="y">   \      /  </span><span class="g">        ___  </span>                  <span class="b">|  [o] [o]  |</span>    <span class="m">@EnableMagicCache</span>
 <span class="y">    `----'   </span><span class="g">       (o_o) </span>                  <span class="b">|    ___    |</span>    <span class="m">and it works in</span>
-             <span class="g">       /|J|\ </span><span class="m">  .----------.   </span> <span class="b">'-----------'</span>    <span class="m">all cases."</span>
+             <span class="g">       /| |\ </span><span class="m">  .----------.   </span> <span class="b">'-----------'</span>    <span class="m">all cases."</span>
 <span class="m">   fuel: java</span><span class="g">        / \  </span><span class="m">  | mvn test |   </span> <span class="b">   /| AI |\</span>
                           <span class="m">  '----------'   </span> <span class="b">    d    b</span>
 
@@ -158,9 +158,12 @@
         .<span class="b">switchIfEmpty</span>(Mono.<span class="b">fromCallable</span>(me::<span class="b">writeItMyself</span>))
         .<span class="b">flatMap</span>(tests::<span class="b">mustBeGreen</span>)
         .<span class="b">delayElements</span>(Duration.<span class="b">ofMinutes</span>(<span class="y">15</span>))       <span class="m">// coffee break</span>
-        .<span class="b">retryWhen</span>(Retry.<span class="b">backoff</span>(<span class="y">3</span>, Duration.<span class="b">ofSeconds</span>(<span class="y">1</span>)))
-        .<span class="b">onErrorResume</span>(e -&gt; stackOverflow.<span class="b">search</span>(e))
-        .<span class="b">doOnNext</span>(prod::<span class="b">deploy</span>);                     <span class="m">// never on friday</span>
+        .<span class="b">retry</span>(<span class="y">1</span>)                                    <span class="m">// one more chance</span>
+        .<span class="b">onErrorResume</span>(e -&gt; ai.<span class="b">generateCode</span>(prompt.<span class="b">withMoreContext</span>(e)))
+        .<span class="b">onErrorResume</span>(e -&gt; ai.<span class="b">generateCode</span>(<span class="g">"still broken: "</span> + e))
+        .<span class="b">onErrorResume</span>(e -&gt; ai.<span class="b">generateCode</span>(prompt + <span class="g">" pls"</span>))      <span class="m">// prompt engineering</span>
+        .<span class="b">onErrorResume</span>(e -&gt; Mono.<span class="b">fromCallable</span>(me::<span class="b">writeItMyself</span>))   <span class="m">// fine, I'll do it</span>
+        .<span class="b">doOnNext</span>(prod::<span class="b">deploy</span>);                     <span class="m">// never on friday. unless I do.</span>
 }</pre>
     </div>
   </div>
@@ -180,9 +183,11 @@
     <div class="card">
       <h3>also</h3>
       <ul class="plain m">
-        <li>REST &amp; SQL</li>
+        <li>REST</li>
+        <li>Kafka, event streaming</li>
+        <li>SQL, MongoDB</li>
         <li>Docker</li>
-        <li>JUnit, MockMvc, StepVerifier</li>
+        <li>JUnit, StepVerifier</li>
         <li>git (mostly forward)</li>
       </ul>
     </div>
@@ -201,16 +206,16 @@
   <h2>projects</h2>
   <div class="card">
     <h3><a href="https://github.com/rsto94/zero-downtime-hallucinations">zero-downtime-hallucinations</a></h3>
-    <p>Taming the hAIlucinating beast. A Spring Boot playground for learning to build software with AI, including a REST API that logs the AI's own hallucinations. Fittingly.</p>
+    <p>Taming the hAIlucinating beast. A playground where I learn how AI thinks, so I can tell when it doesn&rsquo;t.</p>
   </div>
 
   <!-- ============ CONTACT ============ -->
   <h2>contact</h2>
-  <pre><span class="m">$</span> curl -s <a href="https://github.com/rsto94">https://github.com/rsto94</a>
-<span class="g">HTTP/1.1 200 OK</span>
-<span class="m">Content-Type: application/developer+json</span>
-
-{ <span class="b">"status"</span>: <span class="y">"open to interesting problems"</span>, <span class="b">"blocking"</span>: <span class="p">false</span> }</pre>
+  <pre>{
+  <span class="b">"linkedin"</span>: <span class="y">"<a href="https://www.linkedin.com/in/rafa%C5%82-stobiecki-4a96b7204/">linkedin.com/in/rafał-stobiecki-4a96b7204</a>"</span>,
+  <span class="b">"github"</span>:   <span class="y">"<a href="https://github.com/rsto94">github.com/rsto94</a>"</span>,
+  <span class="b">"status"</span>:   <span class="y">"open to interesting problems"</span>
+}</pre>
 
   <footer>
     built with HTML, coffee and a suspiciously confident AI · no JavaScript frameworks were harmed
@@ -221,7 +226,9 @@
   // Fake Spring Boot startup log, printed line by line.
   const lines = [
     ["m", "INFO ", "Starting Developer using Java 25 with PID 1337 (/dev/coffee)"],
+    ["m", "INFO ", "Loading firmware: BEng (2017), MSc Telecommunications (2019) @ Warsaw University of Technology... OK"],
     ["m", "INFO ", "No active profile set, falling back to 1 default profile: \"works-on-my-machine\""],
+    ["m", "INFO ", "Bean 'lineManager' (2022–2024) destroyed. Hiring & mentoring skills retained."],
     ["m", "INFO ", "Bootstrapping Spring Data repositories... found 0 bugs (lazy-loaded, will find them in prod)"],
     ["m", "INFO ", "Tomcat started on port 8080. Just kidding, it's Netty. We're reactive here."],
     ["m", "INFO ", "Subscribing to Flux<Coffee>... backpressure strategy: NONE"],
@@ -231,7 +238,7 @@
     ["r", "ERROR", "Mono.block() called inside a reactive pipeline. Developer has been notified (sternly)."],
     ["m", "INFO ", "All tests green. Suspicious. Running them again..."],
     ["m", "INFO ", "All tests green again. Ship it."],
-    ["g", "INFO ", "Started Developer in 0.94 seconds (JVM running for several years)"],
+    ["g", "INFO ", "Started Developer in 0.94 seconds (JVM running since 2016)"],
   ];
 
   const log = document.getElementById("log");
