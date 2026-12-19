@@ -66,6 +66,7 @@
     .m { color: var(--muted); }
 
     .log-line { opacity: 0; animation: show 0.01s forwards; }
+    .log-line { display: block; }
     @keyframes show { to { opacity: 1; } }
 
     .cursor::after {
@@ -85,6 +86,18 @@
 
     footer { margin-top: 48px; color: var(--muted); font-size: 12px; text-align: center; }
 
+    /* for screen readers and search engines (the ASCII logo is aria-hidden) */
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; margin: -1px;
+      overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+    }
+
+    /* ASCII art & code: shrink to fit the width instead of being cut off.
+       --cols = longest line, 0.61 = monospace char width / font size,
+       80px = page + window paddings and borders */
+    .fit { font-size: clamp(var(--min, 6px), calc((min(100vw, 860px) - 80px) / (var(--cols) * 0.61)), 15px); }
+    #boot { margin-top: 1.55em; }
+
     @media (prefers-reduced-motion: reduce) {
       .log-line { animation: none; opacity: 1; }
       .cursor::after { animation: none; }
@@ -93,6 +106,7 @@
 </head>
 <body>
 <main>
+  <h1 class="sr-only">rsto94 :: Java &amp; Spring backend developer</h1>
 
   <!-- ============ BOOT LOG ============ -->
   <div class="window">
@@ -103,9 +117,8 @@
       <span class="title">rsto94@localhost: ~/career</span>
     </div>
     <div class="body">
-<pre id="boot"><span class="m">$</span> java -jar rsto94.jar --spring.profiles.active=caffeinated
-
-<span aria-hidden="true"><span class="g">             _            ___   _  _       </span><span class="y">  ( (</span>
+<pre><span class="m">$</span> java -jar rsto94.jar --spring.profiles.active=caffeinated</pre>
+<pre id="boot" class="fit" style="--cols:52"><span aria-hidden="true"><span class="g">             _            ___   _  _       </span><span class="y">  ( (</span>
 <span class="g">  _ __  ___ | |_   ___   / _ \ | || |      </span><span class="y">   ) )</span>
 <span class="g"> | '__|/ __|| __| / _ \ | (_) || || |_     </span><span class="y"> ._____.</span>
 <span class="g"> | |   \__ \| |_ | (_) | \__, ||__   _|    </span><span class="y"> |     |]</span>
@@ -131,7 +144,7 @@
     </div>
     <div class="card">
       <h3>@AiAssisted</h3>
-      <p>I pair-program with AI. We split the work fairly: it writes, I take the blame.</p>
+      <p>I pair-program with AI. We split the work fairly: it writes, I take the blame. (Well, it proposes, I decide. Every line is compiled, tested and understood before it ships.)</p>
     </div>
   </div>
 
@@ -156,12 +169,13 @@
     </div>
   </div>
 
-  <!-- ============ HOW I WORK ============ -->
-  <h2>how i work</h2>
+  <!-- ============ HOW I USED TO WORK ============ -->
+  <h2>how i used to work</h2>
   <div class="window">
-    <div class="titlebar"><span class="title">MyWorkflow.java</span></div>
+    <div class="titlebar"><span class="title">MyWorkflowLegacy.java</span></div>
     <div class="body">
-<pre><span class="p">public</span> Flux&lt;Feature&gt; <span class="b">deliver</span>(Flux&lt;Idea&gt; ideas) {
+<pre class="fit" style="--cols:88; --min:11px"><span class="y">@Deprecated</span>(since = <span class="g">"I learned how LLMs work"</span>, forRemoval = <span class="p">true</span>)
+<span class="p">public</span> Flux&lt;Feature&gt; <span class="b">deliver</span>(Flux&lt;Idea&gt; ideas) {
     <span class="p">return</span> ideas
         .<span class="b">flatMap</span>(ai::<span class="b">generateCode</span>)
         .<span class="b">filter</span>(code -&gt; !code.<span class="b">isHallucination</span>())     <span class="m">// mostly</span>
@@ -177,6 +191,29 @@
 }</pre>
     </div>
   </div>
+  <p class="m" style="margin-top:8px">// replaced by: ai-assisted engineering, not vibe coding ↓</p>
+
+  <!-- ============ AI-ASSISTED, NOT VIBE CODING ============ -->
+  <h2>ai-assisted engineering, not vibe coding</h2>
+  <div class="window">
+    <div class="body">
+<pre class="fit" style="--cols:50" role="img" aria-label="Workflow diagram: idea, I design, AI drafts a plan, I approve, small step, mvn verify, review, commit. A red build goes back to the small step.">
+<span class="m">idea</span> ─► <span class="g">I design</span> ─► <span class="b">AI drafts plan</span> ─► <span class="g">I approve</span>
+                                           │
+         ┌─────────────────────────────────┘
+         ▼
+    <span class="b">small step</span> ─► <span class="y">mvn verify</span> ─► <span class="g">I review</span> ─► <span class="p">commit</span>
+         ▲             │
+         └──── <span class="r">red</span> ────┘
+</pre>
+    </div>
+  </div>
+  <ul class="plain" style="margin-top:12px">
+    <li><span class="g">I own the design.</span> <span class="m">AI never decides the architecture. It drafts, I choose.</span></li>
+    <li><span class="g">Context before code.</span> <span class="m">Conventions and architecture live in a rules file, not in my memory.</span></li>
+    <li><span class="g">Small steps, green build.</span> <span class="m">Compile, test, commit. Hallucinations get caught by the pipeline, not by users.</span></li>
+    <li><span class="g">Trust, but verify.</span> <span class="m">Surprising claims need a source. Docs and source code beat confident prose.</span></li>
+  </ul>
 
   <!-- ============ STACK ============ -->
   <h2>stack</h2>
@@ -204,10 +241,12 @@
     <div class="card">
       <h3>with AI</h3>
       <ul class="plain m">
-        <li>pair programming</li>
-        <li>code review</li>
-        <li>test generation</li>
-        <li>fact-checking the AI</li>
+        <li>Claude Code</li>
+        <li>plan before code</li>
+        <li>CLAUDE.md rules</li>
+        <li>green build gate</li>
+        <li>review every diff</li>
+        <li>docs via MCP</li>
       </ul>
     </div>
   </div>
@@ -217,6 +256,11 @@
   <div class="card">
     <h3><a href="https://github.com/rsto94/zero-downtime-hallucinations">zero-downtime-hallucinations</a></h3>
     <p>Taming the hAIlucinating beast. A playground where I learn how AI thinks, so I can tell when it doesn&rsquo;t.</p>
+    <ul class="plain m" style="margin-top:8px; font-size:13px">
+      <li>notes on LLMs, agents, RAG, context building and prompting</li>
+      <li>habits that reduce hallucinations, with Java examples</li>
+      <li>a Spring Boot project built the AI-assisted way: plan, small steps, tests</li>
+    </ul>
   </div>
 
   <!-- ============ CONTACT ============ -->
@@ -228,7 +272,7 @@
 }</pre>
 
   <footer>
-    built with HTML, coffee and a suspiciously confident AI · no JavaScript frameworks were harmed
+    built with HTML, coffee and a suspiciously confident AI · every line human-reviewed
   </footer>
 </main>
 
@@ -239,10 +283,12 @@
     ["m", "INFO ", "Loading firmware: BEng (2017), MSc Telecommunications (2019) @ Warsaw University of Technology... OK"],
     ["m", "INFO ", "The following 2 profiles are active: \"caffeinated\", \"works-on-my-machine\""],
     ["m", "INFO ", "Bean 'lineManager' (2022–2024) destroyed. Hiring & mentoring skills retained."],
-    ["m", "INFO ", "Bootstrapping Spring Data repositories... found 0 bugs (lazy-loaded, will find them in prod)"],
+    ["m", "INFO ", "Bootstrapping Spring Data repositories... found 0 bugs (the tests will tell)"],
+    ["m", "INFO ", "Loading context: CLAUDE.md, ARCHITECTURE.md... OK"],
     ["m", "INFO ", "Tomcat started on port 8080. Just kidding, it's Netty. We're reactive here."],
     ["m", "INFO ", "Subscribing to Flux<Coffee>... backpressure strategy: NONE"],
     ["m", "INFO ", "Initializing AI pair programmer... OK"],
+    ["m", "INFO ", "AI proposed a 6-step plan. Developer approved 4, rewrote 2."],
     ["y", "WARN ", "AI suggested @EnableEverything. Annotation does not exist. Hallucination logged."],
     ["y", "WARN ", "AI cited a Spring docs page that 404s. Hallucination logged."],
     ["r", "ERROR", "Mono.block() called inside a reactive pipeline. Developer has been notified (sternly)."],
@@ -261,10 +307,14 @@
     const lvl = document.createElement("span");
     lvl.className = cls === "m" ? "g" : cls;
     lvl.textContent = level;
+    const color = cls === "m" ? "" : cls;
+    const thread = document.createElement("span");
+    thread.className = `log-thread ${color}`;
+    thread.textContent = " --- [main]";
     const text = document.createElement("span");
-    text.className = cls === "m" ? "" : cls;
-    text.textContent = ` --- [main] ${msg}\n`;
-    span.append(lvl, text);
+    text.className = color;
+    text.textContent = ` ${msg}`;
+    span.append(lvl, thread, text);
     log.appendChild(span);
   });
 </script>
